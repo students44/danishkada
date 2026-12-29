@@ -34,6 +34,7 @@ Route::prefix('v1')->group(function () {
         Route::delete('/', [CartController::class, 'clear']);
     });
 
+    // Authenticated routes
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('profile', [ProfileController::class, 'show']);
         Route::patch('profile', [ProfileController::class, 'update']);

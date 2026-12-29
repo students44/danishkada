@@ -68,6 +68,11 @@
                     </a>
                     
                     @auth
+                        @if(auth()->user()->is_admin)
+                            <a href="{{ route('admin.dashboard') }}" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-full bg-secondary text-white hover:bg-black transition-all duration-300">
+                                Admin
+                            </a>
+                        @endif
                         <a href="{{ route('profile') }}" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 border border-primary text-sm font-semibold rounded-full text-primary hover:bg-primary hover:text-white transition-all duration-300">
                             My Account
                         </a>
